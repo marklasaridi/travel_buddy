@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+    <link href="css/style.css" rel="stylesheet">
+  </head>
+  <body>
+    <div class="header-container">
+      <h3>YT-Offline</h3>
+    </div>
+    <div class="grid">
+      {% for video in videos %}
+      <div class="video-container" onclick="location.href='/watch?id={{ video.id }}'">
+        <div class="thumbnail">
+          <img src="{{ video.thumb }}" alt="">
+          <div class="video-duration">
+            <p>{{ video.duration }}</p>
+          </div>
+        </div>
+        <div class="video-container-title">
+          <h3>{{ video.title }}</h3>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </body>
+</html>

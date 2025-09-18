@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ video.title }}</title>
+    <link href="/css/style.css" rel="stylesheet">
+  </head>
+  <body>
+    <div class="header-container">
+      <h3 onclick="location.href='/'">YT-Offline</h3>
+    </div>
+    <video width="100%" height="auto" controls src="/backend/stream?id={{ video.id }}">
+    </video>
+    <div class="video-info">
+      <div class="video-title">
+        <h3>{{ video.title }}</h3>
+        <div class="btn-download" onclick="location.href='/backend/download?id={{ video.id }}'">
+          <p>Download</p>
+        </div>
+      </div>
+      <div class="video-description">
+        <p>{{ video.description }}</p>
+      </div>
+    </div>
+  </body>
+</html>
