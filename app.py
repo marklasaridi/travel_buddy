@@ -32,6 +32,7 @@ def index(request: Request):
         with open(md.as_posix(), "r", encoding="utf-8") as f:
             data = json.loads(f.read())
             title = data["title"]
+            channel = data["channel"]
             video_id = data["id"]
             duration = data["duration_string"]
 
@@ -39,6 +40,7 @@ def index(request: Request):
             {
                 "id": video_id,
                 "title": title,
+                "channel": channel,
                 "path": vid.as_posix(),
                 "thumb": thumb.as_posix(),
                 "duration": duration,
